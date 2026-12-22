@@ -1,4 +1,9 @@
 -- 배포 때 BAZE 가 이 파일을 D1 에 적용한다. 바꿀 때는 기존 표를 지우지 말고 더하기만 한다.
+CREATE TABLE IF NOT EXISTS rooms (code TEXT PRIMARY KEY, rev INTEGER, body TEXT, listed TEXT);
+CREATE TABLE IF NOT EXISTS journal (code TEXT, rev INTEGER, entry TEXT, PRIMARY KEY(code,rev));
+CREATE TRIGGER IF NOT EXISTS journal_room AFTER UPDATE ON rooms WHEN json_extract(new.body,'$.event') IS NOT NULL BEGIN
+ INSERT INTO journal VALUES(new.code,new.rev,json_extract(new.body,'$.event'));
+END;
 CREATE TABLE IF NOT EXISTS rate_limit (
   key TEXT PRIMARY KEY,
   count INTEGER NOT NULL,

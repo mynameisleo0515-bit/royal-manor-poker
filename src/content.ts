@@ -4,7 +4,8 @@ import { defineSettings } from "./lib/settings";
 import { defineStatuses } from "./lib/status";
 
 export const content = {
-  title: "BAZE 템플릿",
+  title: "ROYAL MANOR POKER",
+  description: "친구들과 무료 가상 칩으로 즐기는 프라이빗 홀덤과 세븐 카드 스터드",
   owner: {
     title: "가게 관리",
     members: ["정은재", "한도윤"],
